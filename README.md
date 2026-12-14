@@ -1,5 +1,6 @@
 #  oss-triage-bot
 
+[![CI](https://github.com/borodatyth/oss-triage-bot/actions/workflows/ci.yml/badge.svg)](https://github.com/borodatyth/oss-triage-bot/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Python 3.9+](https://img.shields.io/badge/python-3.9+-blue.svg)](https://www.python.org/downloads/)
 [![OpenAI](https://img.shields.io/badge/Powered%20by-OpenAI-green.svg)](https://openai.com/)
@@ -31,8 +32,11 @@ Maintainers of small OSS projects spend precious hours on:
 
 ##  Roadmap
 - [x] Basic Issue classification.
+- [x] PR context generation, risk assessment, and review checklist.
+- [x] Reusable Composite GitHub Action (`action.yml`).
+- [x] Unit tests and CI pipeline.
 - [ ] FAQ generation based on project Wiki.
-- [ ] Codex integration for automated PR code reviews.
+- [ ] Codex Security integration for dependency and patch scanning.
 - [ ] Web dashboard for prompt customization.
 
 ##  Contributing
