@@ -1,0 +1,43 @@
+name: 'OSS Triage Bot'
+description: 'Automated issue triage and PR review context generation using OpenAI.'
+author: 'borodatyh'
+branding:
+  icon: 'cpu'
+  color: 'green'
+
+inputs:
+  openai_api_key:
+    description: 'OpenAI API key'
+    required: true
+  github_token:
+    description: 'GitHub token with issues and pull-requests write permissions'
+    required: true
+    default: '${{ github.token }}'
+  model:
+    description: 'OpenAI model to use'
+    required: false
+    default: 'gpt-4o-mini'
+
+runs:
+  using: 'composite'
+  steps:
+    - name: Set up Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: '3.10'
+
+    - name: Install dependencies
+      shell: bash
+      run: pip install -r ${{ github.action_path }}/requirements.txt
+
+    - name: Run OSS Triage Bot
+      shell: bash
+      run: python ${{ github.action_path }}/src/main.py
+      env:
+        OPENAI_API_KEY: ${{ inputs.openai_api_key }}
+        GITHUB_TOKEN: ${{ inputs.github_token }}
+        OPENAI_MODEL: ${{ inputs.model }}
+        GITHUB_EVENT_NAME: ${{ github.event_name }}
+        GITHUB_REPOSITORY: ${{ github.repository }}
+        ISSUE_NUMBER: ${{ github.event.issue.number }}
+        PR_NUMBER: ${{ github.event.pull_request.number }}
