@@ -36,7 +36,7 @@ Maintainers of small OSS projects spend precious hours on:
 - [x] Reusable Composite GitHub Action (`action.yml`).
 - [x] Unit tests and CI pipeline.
 - [ ] FAQ generation based on project Wiki.
-- [ ] Codex Security integration for dependency and patch scanning.
+- [x] Security diff audit foundation (Codex Security alignment).
 - [ ] Web dashboard for prompt customization.
 
 ##  Contributing
