@@ -1,0 +1,11 @@
+name: Feature Request
+description: Suggest an idea for oss-triage-bot
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem / Use case
+      description: What maintainer workflow should this improve?
+    validations:
+      required: true
